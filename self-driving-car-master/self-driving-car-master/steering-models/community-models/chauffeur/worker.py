@@ -32,9 +32,9 @@ def profiling_sigint_handler(signal, frame):
     s = StringIO.StringIO()
     ps = pstats.Stats(pr, stream=s).sort_stats('cumulative')
     ps.print_stats(.2)
-    print s.getvalue()
+    print(s.getvalue())
 
-    print '------------------------'
+    print('------------------------')
     if raw_input('continue? (y/n) ') != 'y':
         exit(0)
 

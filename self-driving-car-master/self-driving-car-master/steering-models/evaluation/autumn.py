@@ -111,5 +111,5 @@ if __name__ == '__main__':
 
     model = make_predictor()
 
-    print calc_rmse(lambda image_pred: model(image_pred),
-                   gen(args.bagfile))
+    print(calc_rmse(lambda image_pred: model(image_pred),
+                    gen(args.bagfile)))

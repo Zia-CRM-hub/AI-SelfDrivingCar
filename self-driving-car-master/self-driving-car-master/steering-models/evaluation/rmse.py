@@ -8,5 +8,5 @@ def calc_rmse(prediction_fn, data_iter, *args):
         predicted_steering = prediction_fn(image_disp)
         mse += (steering - predicted_steering)**2.
         if count % 50 == 0:
-            print count, ':', (mse/count)**0.5
+            print(count, ':', (mse/count)**0.5)
     return (mse/count) ** 0.5

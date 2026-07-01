@@ -93,8 +93,8 @@ def main():
 
     model = get_model()
 
-    print calc_rmse(lambda image_pred: model.predict(image_pred),
-                   gen(args.bagfile))
+    print(calc_rmse(lambda image_pred: model.predict(image_pred),
+                    gen(args.bagfile)))
 
 if __name__ == '__main__':
     main()

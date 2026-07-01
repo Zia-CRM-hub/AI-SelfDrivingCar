@@ -71,7 +71,7 @@ def generate_submission(model_config,
                         regenerate=True):
 
     if regenerate or not os.path.exists(submission_path):
-        print 'Generating submission file at', submission_path
+        print('Generating submission file at', submission_path)
         model_config = json.loads(model_config)
         model_type = model_config['type']
         model = load_from_config(model_config)
@@ -123,7 +123,7 @@ def generate_submission_csv(predictor, images_path, output_path):
             f.write('%s,%s\n' % (filename, y_pred))
             progress_bar.next()
 
-    print ''
+    print('')
 
 
 def generate_lstm_submission(predictor, timesteps, images_path, output_path):
@@ -169,7 +169,7 @@ def generate_video(submission_path,
         cv2.imwrite(os.path.join(temp_dir, filename + '.png'), cv_image)
         progress_bar.next()
 
-    print '\nGenerating mpg video'
+    print('\nGenerating mpg video')
     _, mpg_path = tempfile.mkstemp()
     subprocess.check_call([
         'mencoder',
@@ -185,7 +185,7 @@ def generate_video(submission_path,
         '-of', 'mpeg'
     ], stdout=FNULL, stderr=subprocess.STDOUT)
 
-    print 'Converting mpg video to mp4'
+    print('Converting mpg video to mp4')
     try:
         subprocess.check_call([
             'ffmpeg',
@@ -195,7 +195,7 @@ def generate_video(submission_path,
     finally:
         os.remove(mpg_path)
 
-    print 'Wrote final overlay video to', video_path
+    print('Wrote final overlay video to', video_path)
 
 
 def overlay_angle(img_path, angle):

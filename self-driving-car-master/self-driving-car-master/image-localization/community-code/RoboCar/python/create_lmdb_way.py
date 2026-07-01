@@ -36,7 +36,7 @@ random.shuffle(train_data2)
 train_data=train_data1+train_data2
 random.shuffle(train_data)
 
-print len(train_data)
+print(len(train_data))
 
 
 in_db = lmdb.open(train_lmdb, map_size=int(1e11))
@@ -53,7 +53,7 @@ with in_db.begin(write=True) as in_txn:
             label = 1
         datum = make_datum(img, label)
         in_txn.put('{:0>6d}'.format(in_idx), datum.SerializeToString())
-        print '{:0>6d}'.format(in_idx) + ':' + img_path+' '+str(label)
+        print('{:0>6d}'.format(in_idx) + ':' + img_path+' '+str(label))
         p=in_idx
 in_db.close()
 
@@ -70,5 +70,5 @@ with in_db.begin(write=True) as in_txn:
                 label = 1
             datum = make_datum(img, label)
             in_txn.put('{:0>6d}'.format(in_idx), datum.SerializeToString())
-            print '{:0>6d}'.format(in_idx) + ':' + img_path
+            print('{:0>6d}'.format(in_idx) + ':' + img_path)
 in_db.close()

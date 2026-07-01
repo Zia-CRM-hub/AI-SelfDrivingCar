@@ -259,7 +259,7 @@ class CategoricalModel(BaseModel):
             loss = 'categorical_crossentropy'
             metrics = ['categorical_accuracy', 'top_2']
 
-	model.compile(
+        model.compile(
             loss=loss,
             optimizer=optimizer,
             metrics=metrics)
@@ -411,7 +411,7 @@ class RegressionModel(BaseModel):
         optimizer = ('adadelta' if use_adadelta
                      else SGD(lr=learning_rate, momentum=0.9))
 
-	model.compile(
+        model.compile(
             loss='mean_squared_error',
             optimizer=optimizer,
             metrics=['rmse'])
@@ -487,7 +487,7 @@ class RegressionModel(BaseModel):
         optimizer = 'adadelta'
 
         model = Model(input=img_input, output=output)
-	model.compile(
+        model.compile(
             loss='mean_squared_error',
             optimizer=optimizer,
             metrics=['rmse'])
@@ -555,7 +555,7 @@ class RegressionModel(BaseModel):
         optimizer = 'adadelta'
 
         model = Model(input=img_input, output=output)
-	model.compile(
+        model.compile(
             loss='mean_squared_error',
             optimizer=optimizer,
             metrics=['rmse'])

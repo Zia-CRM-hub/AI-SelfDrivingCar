@@ -68,9 +68,9 @@ if __name__ == '__main__':
 
     def process(predictor, img):
         steering = predictor(img)
-        if args.debug_print: print steering
+        if args.debug_print: print(steering)
         return steering
     model = make_predictor()
 
-    print calc_rmse(lambda image_pred: model(image_pred),
-                   gen(args.bagfile))
+    print(calc_rmse(lambda image_pred: model(image_pred),
+                    gen(args.bagfile)))

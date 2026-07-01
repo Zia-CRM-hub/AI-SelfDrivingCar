@@ -75,15 +75,15 @@ class image_converter:
 
             except IOError:
                 type, value, traceback = sys.exc_info()
-                print >> sys.stderr, "Error opening file:", value
+                print("Error opening file:", value, file=sys.stderr)
             except JpegFile.InvalidFile:
                 type, value, traceback = sys.exc_info()
-                print >> sys.stderr, "Error opening file:", value
+                print("Error opening file:", value, file=sys.stderr)
             try:
                 ef.writeFile('/tmp/%08d.jpg'%self.counter)
             except IOError:
                 type, value, traceback = sys.exc_info()
-                print >> sys.stderr, "Error saving file:", value
+                print("Error saving file:", value, file=sys.stderr)
             self.counter=self.counter+1
 
 
@@ -94,10 +94,10 @@ def main(args):
         rospy.spin()
     except KeyboardInterrupt:
         print("Shutting down")
-        self.reflla.close()
-        self.lla.close()
+        ic.reflla.close()
+        ic.lla.close()
         if ic.f:
-	    ic.f.close()
+            ic.f.close()
 
 if __name__ == '__main__':
     main(sys.argv)

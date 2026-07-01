@@ -50,7 +50,7 @@ with in_db.begin(write=True) as in_txn:
         s=s.split("_",1)[0]
         datum = make_datum(img, int(s))
         in_txn.put('{:0>6d}'.format(in_idx), datum.SerializeToString())
-        print '{:0>6d}'.format(in_idx) + ':' + img_path
+        print('{:0>6d}'.format(in_idx) + ':' + img_path)
 in_db.close()
 
 
@@ -66,7 +66,7 @@ with in_db.begin(write=True) as in_txn:
         s=s.split("_",1)[0]
         datum = make_datum(img, int(s))
         in_txn.put('{:0>6d}'.format(in_idx), datum.SerializeToString())
-        print '{:0>6d}'.format(in_idx) + ':' + img_path
+        print('{:0>6d}'.format(in_idx) + ':' + img_path)
 in_db.close()
 
-print '\nFinished creating DBs'
+print('\nFinished creating DBs')

@@ -15,9 +15,9 @@ from std_msgs.msg import Float64
 FNULL = open(os.devnull, 'w')
 
 bags = [
-	("/home/robo/bag/Sunny.bag", "/home/robo/bag/Sunny.bag"),
-	("/home/robo/bag/Overcast.bag", "/home/robo/bag/Overcast.bag"),
-	("/home/robo/bag/Highway.bag", "/home/robo/bag/Highway.bag")]
+    ("/home/robo/bag/Sunny.bag", "/home/robo/bag/Sunny.bag"),
+    ("/home/robo/bag/Overcast.bag", "/home/robo/bag/Overcast.bag"),
+    ("/home/robo/bag/Highway.bag", "/home/robo/bag/Highway.bag")]
 
 mses = []
 
@@ -29,56 +29,56 @@ rospub = roslib.packages.find_node('rostopic', 'rostopic')
 validator = roslib.packages.find_node('validator', 'validator')
 
 if not rosbagPlay:
-	print("Cannot find rosbag/play executable")
-	sys.exit(-1);
+    print("Cannot find rosbag/play executable")
+    sys.exit(-1);
 
 if not slam:
-	print("Cannot find slam executable")
-	sys.exit(-1);
+    print("Cannot find slam executable")
+    sys.exit(-1);
 
 
 if not rospub:
-	print("Cannot find rospub executable")
-	sys.exit(-1);
+    print("Cannot find rospub executable")
+    sys.exit(-1);
 
 cmdLocalize = [rospub[0],'pub', "/localize", "std_msgs/Empty", "-1"]
 
 mse = 0.0
 
 def callback(data):
-	global mse;
-	mse = data.data
+    global mse;
+    mse = data.data
 
 rospy.Subscriber("/validator/mse", Float64, callback)
 
 devPlay = ["-d", "7"]
 try:
-	for a, b in bags:
-		mse = -1.0
-		print a,": ";
-		slamRun = subprocess.Popen([slam[0]], stdout=FNULL, stderr=subprocess.STDOUT);
-		#learning phase
-		cmd = [rosbagPlay[0], '--rate', "6.0", '--clock',str(a)]
-		rosbag = subprocess.Popen(cmd, stdout=FNULL, stderr=subprocess.STDOUT)
-		rosbag.wait()
+    for a, b in bags:
+        mse = -1.0
+        print(a,": ")
+        slamRun = subprocess.Popen([slam[0]], stdout=FNULL, stderr=subprocess.STDOUT);
+        #learning phase
+        cmd = [rosbagPlay[0], '--rate', "6.0", '--clock',str(a)]
+        rosbag = subprocess.Popen(cmd, stdout=FNULL, stderr=subprocess.STDOUT)
+        rosbag.wait()
 
-		# localization phase
-		subprocess.call(cmdLocalize)
-		validatorRun = subprocess.Popen([validator[0]], stdout=FNULL, stderr=subprocess.STDOUT)
+        # localization phase
+        subprocess.call(cmdLocalize)
+        validatorRun = subprocess.Popen([validator[0]], stdout=FNULL, stderr=subprocess.STDOUT)
 
-		cmd = [rosbagPlay[0], '--rate', "1.5", '--clock',str(b)]
+        cmd = [rosbagPlay[0], '--rate', "1.5", '--clock',str(b)]
 
-		rosbag = subprocess.Popen(cmd, stdout=FNULL, stderr=subprocess.STDOUT)
-		rosbag.wait()
+        rosbag = subprocess.Popen(cmd, stdout=FNULL, stderr=subprocess.STDOUT)
+        rosbag.wait()
 
-		os.kill(slamRun.pid, signal.SIGINT)
-		os.kill(validatorRun.pid, signal.SIGINT)
-		slamRun.wait()
-		validatorRun.wait()
+        os.kill(slamRun.pid, signal.SIGINT)
+        os.kill(validatorRun.pid, signal.SIGINT)
+        slamRun.wait()
+        validatorRun.wait()
 
-		mses.append((b,mse))
+        mses.append((b,mse))
 except:
-	pass
+    pass
 
 print(mses)
 

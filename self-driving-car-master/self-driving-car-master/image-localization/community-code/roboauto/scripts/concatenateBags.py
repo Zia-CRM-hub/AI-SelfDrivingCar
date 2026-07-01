@@ -21,7 +21,7 @@ parser.add_argument('-o','--output',help='Output file name', required=True)
 args = parser.parse_args()
 
 if not os.path.isfile(args.input1):
-    print "Invalid input file " +  args.input
+    print("Invalid input file " +  args.input)
     exit() 
 
 with rosbag.Bag(args.output, 'w') as outbag:

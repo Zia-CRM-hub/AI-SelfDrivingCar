@@ -20,7 +20,7 @@ class Model(object):
         self.model.compile(optimizer="adam", loss="mse")
         self.X_mean = np.load(X_train_mean_path)
         self.mean_angle = np.array([-0.004179079])
-        print self.mean_angle
+        print(self.mean_angle)
         self.img0 = None
         self.state = deque(maxlen=2)
 
@@ -67,5 +67,5 @@ if __name__ == "__main__":
 
 
     model = Model("tanel/final_model.hdf5", "tanel/X_train_mean.npy")
-    print calc_rmse(lambda image_pred: model.predict(image_pred),
-                   gen(args.bagfile))
+    print(calc_rmse(lambda image_pred: model.predict(image_pred),
+                    gen(args.bagfile)))

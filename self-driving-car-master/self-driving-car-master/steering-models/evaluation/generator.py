@@ -16,9 +16,9 @@ def update(msg, d):
 
 
 def gen(bag):
-    print 'Getting bag'
+    print('Getting bag')
     bag = rosbag.Bag(bag)
-    print 'Got bag'
+    print('Got bag')
     
     image = {}
     total = bag.get_message_count()
@@ -26,7 +26,7 @@ def gen(bag):
     for e in bag.read_messages():
         count += 1
         if count % 10000 == 0:
-            print count, '/', total
+            print(count, '/', total)
         if e.topic in ['/center_camera/image_color/compressed']:
             if len({'steering'} - set(image.keys())):
                 continue

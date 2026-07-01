@@ -13,7 +13,7 @@ from keras.models import model_from_json
 def process(model, img):
     img = misc.imresize(img[320:, :, :], (50, 200, 3))
     steering = model.predict(img[None, :, :, :])[0][0]
-    print steering
+    print(steering)
     return steering
 
 
